@@ -451,16 +451,17 @@ export function RunTabUI(props: RunTabProps) {
             getVersion={getVersion}
             getFuncABIInputs={getFuncABIValues}
             exEnvironment={runTab.selectExEnv}
-            editInstance={(instance) => {
-              const { metadata, abi, object } = instance.contractData;
+            editInstance={(instance, htmlTemplate) => {
+              const { metadata, abi, evm, devdoc } = instance.contractData;
               plugin.call('quick-dapp', 'edit', {
                 address: instance.address,
                 abi: abi,
                 name: instance.name,
                 network: runTab.networkName,
-                devdoc: object.devdoc,
-                methodIdentifiers: object.evm.methodIdentifiers,
+                devdoc: devdoc,
+                methodIdentifiers: evm.methodIdentifiers,
                 solcVersion: JSON.parse(metadata).compiler.version,
+                htmlTemplate
               })
             }}
           />
